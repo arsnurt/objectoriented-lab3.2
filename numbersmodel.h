@@ -20,37 +20,37 @@ public:
     {
         return values_;
     }
-    void setA(int value)
+    bool setA(int value)
     {
         if (value < 0 || value > 100) {
-            return;
+            return false;
         }
 
         const int nextB = std::max(values_.b, value);
         const int nextC = std::max(values_.c, nextB);
 
-        commit(Values{value, nextB, nextC});
+        return commit(Values{value, nextB, nextC});
     }
 
-    void setB(int value)
+    bool setB(int value)
     {
         if (value < 0 || value > 100) {
-            return;
+            return false;
         }
 
-        commit(Values{values_.a, std::clamp(value, values_.a, values_.c), values_.c});
+        return commit(Values{values_.a, std::clamp(value, values_.a, values_.c), values_.c});
     }
 
-    void setC(int value)
+    bool setC(int value)
     {
         if (value < 0 || value > 100) {
-            return;
+            return false;
         }
 
         const int nextB = std::min(values_.b, value);
         const int nextA = std::min(values_.a, nextB);
 
-        commit(Values{nextA, nextB, value});
+        return commit(Values{nextA, nextB, value});
     }
 
 signals:
@@ -59,16 +59,17 @@ signals:
 private:
     Values values_{10, 50, 90};
 
-    void commit(Values next)
+    bool commit(Values next)
     {
         if (next.a == values_.a &&
             next.b == values_.b &&
             next.c == values_.c) {
-            return;
+            return false;
         }
 
         values_ = next;
         emit valuesChanged();
+        return true;
     }
 
 

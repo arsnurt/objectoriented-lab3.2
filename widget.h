@@ -3,11 +3,27 @@
 
 #include <QWidget>
 #include "numbersmodel.h"
+#include <array>
+
+class QLineEdit;
+class QSpinBox;
+class QSlider;
 
 class Widget : public QWidget
 {
     Q_OBJECT
     NumbersModel model_;
+    struct Editors
+    {
+        QLineEdit* text;
+        QSpinBox* spin;
+        QSlider* slider;
+    };
+
+    std::array<Editors, 3> editors_{};
+    void refreshFromModel();
+
+
 public:
     explicit Widget(QWidget *parent = nullptr);
     ~Widget() override;
