@@ -22,6 +22,10 @@ class Widget : public QWidget
 
     std::array<Editors, 3> editors_{};
     void refreshFromModel();
+    void applyEdit(int row, int value);
+    void restoreRow(int row);
+    void showRow(int row, int value);
+
 
 
 public:

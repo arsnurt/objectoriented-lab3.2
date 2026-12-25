@@ -25,30 +25,62 @@ for (int row = 0; row < 3; ++row) {
     editors.spin->setRange(0, 100);
     editors.slider->setRange(0, 100);
 
-    connect(&model_, &NumbersModel::valuesChanged,
-            this, &Widget::refreshFromModel);
-
     layout->addWidget(new QLabel(labels[row], this), row, 0);
     layout->addWidget(editors.text, row, 1);
     layout->addWidget(editors.spin, row, 2);
     layout->addWidget(editors.slider, row, 3);
+
+    const auto submit = [this, row](int value) {
+        applyEdit(row, value);
+    };
+
+    connect(editors.spin, &QSpinBox::valueChanged, this, submit);
+    connect(editors.slider, &QSlider::valueChanged, this, submit);
+
 }
+connect(&model_, &NumbersModel::valuesChanged,
+        this, &Widget::refreshFromModel);
 }
 
 void Widget::refreshFromModel()
 {
     const auto values = model_.values();
+    showRow(0, values.a);
+    showRow(1, values.b);
+    showRow(2, values.c);
+}
+
+void Widget::restoreRow(int row)
+{
+    const auto values = model_.values();
     const int numbers[] = {values.a, values.b, values.c};
+    showRow(row, numbers[row]);
+}
 
-    for (int row = 0; row < 3; ++row) {
-        const auto& editors = editors_[row];
-        const QSignalBlocker blockText(editors.text);
-        const QSignalBlocker blockSpin(editors.spin);
-        const QSignalBlocker blockSlider(editors.slider);
+void Widget::showRow(int row, int value)
+{
+    const auto& editors = editors_[row];
+    const QSignalBlocker blockText(editors.text);
+    const QSignalBlocker blockSpin(editors.spin);
+    const QSignalBlocker blockSlider(editors.slider);
 
-        editors.text->setText(QString::number(numbers[row]));
-        editors.spin->setValue(numbers[row]);
-        editors.slider->setValue(numbers[row]);
+    editors.text->setText(QString::number(value));
+    editors.spin->setValue(value);
+    editors.slider->setValue(value);
+}
+
+void Widget::applyEdit(int row, int value)
+{
+    bool changed;
+    switch (row) {
+    case 0: changed = model_.setA(value); break;
+    case 1: changed = model_.setB(value); break;
+    case 2: changed = model_.setC(value); break;
+    default: return;
+    }
+
+    if (!changed) {
+        restoreRow(row);
     }
 }
 
