@@ -28,6 +28,17 @@ public:
         values_ = Values{value, nextB, nextC};
     }
 
+    void setC(int value)
+    {
+        if (value < 0 || value > 100) {
+            return;
+        }
+
+        const int nextB = std::min(values_.b, value);
+        const int nextA = std::min(values_.a, nextB);
+
+        values_ = Values{nextA, nextB, value};
+    }
 
 private:
     Values values_{10, 50, 90};
