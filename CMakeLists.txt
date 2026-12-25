@@ -4,6 +4,12 @@ project(Lab3_2 LANGUAGES CXX)
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
 
 qt_standard_project_setup()
+qt_add_executable(Lab3_2ModelTest
+    numbersmodel_test.cpp
+    numbersmodel.h
+)
+
+target_link_libraries(Lab3_2ModelTest PRIVATE Qt::Core)
 
 qt_add_executable(Lab3_2
     WIN32 MACOSX_BUNDLE
