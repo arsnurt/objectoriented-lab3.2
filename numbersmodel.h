@@ -39,6 +39,14 @@ public:
 
         values_ = Values{nextA, nextB, value};
     }
+    void setB(int value)
+    {
+        if (value < 0 || value > 100) {
+            return;
+        }
+
+        values_.b = std::clamp(value, values_.a, values_.c);
+    }
 
 private:
     Values values_{10, 50, 90};
