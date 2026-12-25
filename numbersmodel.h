@@ -2,9 +2,13 @@
 #define NUMBERSMODEL_H
 #pragma once
 #include <algorithm>
-class NumbersModel
+#include <QObject>
+class NumbersModel : public QObject
 {
+    Q_OBJECT
+
 public:
+
     struct Values
     {
         int a;
@@ -49,13 +53,24 @@ public:
         commit(Values{nextA, nextB, value});
     }
 
+signals:
+    void valuesChanged();
+
 private:
     Values values_{10, 50, 90};
 
     void commit(Values next)
     {
+        if (next.a == values_.a &&
+            next.b == values_.b &&
+            next.c == values_.c) {
+            return;
+        }
+
         values_ = next;
+        emit valuesChanged();
     }
+
 
 };
 
