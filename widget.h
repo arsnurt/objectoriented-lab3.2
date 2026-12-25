@@ -2,22 +2,15 @@
 #define WIDGET_H
 
 #include <QWidget>
-
-QT_BEGIN_NAMESPACE
-namespace Ui {
-class Widget;
-}
-QT_END_NAMESPACE
+#include "numbersmodel.h"
 
 class Widget : public QWidget
 {
     Q_OBJECT
-
+    NumbersModel model_;
 public:
     explicit Widget(QWidget *parent = nullptr);
     ~Widget() override;
-
-private:
-    Ui::Widget *ui;
 };
-#endif // WIDGET_H
+
+#endif

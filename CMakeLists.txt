@@ -10,6 +10,7 @@ qt_add_executable(Lab3_2
     main.cpp
     widget.cpp
     widget.h
+    numbersmodel.h
 
 )
 
