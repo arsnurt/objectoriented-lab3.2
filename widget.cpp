@@ -36,6 +36,18 @@ for (int row = 0; row < 3; ++row) {
 
     connect(editors.spin, &QSpinBox::valueChanged, this, submit);
     connect(editors.slider, &QSlider::valueChanged, this, submit);
+    connect(editors.text, &QLineEdit::editingFinished, this, [this, row] {
+        bool ok = false;
+        const int value = editors_[row].text->text().toInt(&ok);
+
+        if (!ok) {
+            restoreRow(row);
+            return;
+        }
+
+        applyEdit(row, value);
+    });
+
 
 }
 connect(&model_, &NumbersModel::valuesChanged,

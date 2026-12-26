@@ -3,6 +3,9 @@
 #pragma once
 #include <algorithm>
 #include <QObject>
+#include <QSettings>
+#include <QVariant>
+
 class NumbersModel : public QObject
 {
     Q_OBJECT
@@ -53,11 +56,24 @@ public:
         return commit(Values{nextA, nextB, value});
     }
 
+    ~NumbersModel() override
+    {
+        if (!persistenceEnabled_) {
+            return;
+        }
+
+        QSettings settings(QStringLiteral("OOPLabs"), QStringLiteral("Lab3_2"));
+        settings.setValue(QStringLiteral("triple"),
+                          QVariantList{values_.a, values_.b, values_.c});
+        settings.sync();
+    }
+
 signals:
     void valuesChanged();
 
 private:
     Values values_{10, 50, 90};
+    bool persistenceEnabled_ = false;
 
     bool commit(Values next)
     {
