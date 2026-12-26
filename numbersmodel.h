@@ -87,6 +87,29 @@ private:
         emit valuesChanged();
         return true;
     }
+    void loadStoredValues()
+    {
+        QSettings settings(QStringLiteral("OOPLabs"), QStringLiteral("Lab3_2"));
+        const auto stored = settings.value(QStringLiteral("triple")).toList();
+
+        if (stored.size() != 3) {
+            return;
+        }
+
+        bool okA = false, okB = false, okC = false;
+        const Values loaded{
+            stored.at(0).toInt(&okA),
+            stored.at(1).toInt(&okB),
+            stored.at(2).toInt(&okC)
+        };
+
+        const bool ordered = 0 <= loaded.a && loaded.a <= loaded.b
+                             && loaded.b <= loaded.c && loaded.c <= 100;
+
+        if (okA && okB && okC && ordered) {
+            values_ = loaded;
+        }
+    }
 
 
 };
