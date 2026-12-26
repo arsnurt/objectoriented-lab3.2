@@ -56,6 +56,17 @@ public:
         return commit(Values{nextA, nextB, value});
     }
 
+    void start()
+    {
+        if (persistenceEnabled_) {
+            return;
+        }
+
+        loadStoredValues();
+        persistenceEnabled_ = true;
+        emit valuesChanged();
+    }
+
     ~NumbersModel() override
     {
         if (!persistenceEnabled_) {

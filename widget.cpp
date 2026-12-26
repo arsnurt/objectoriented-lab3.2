@@ -50,8 +50,9 @@ for (int row = 0; row < 3; ++row) {
 
 
 }
-connect(&model_, &NumbersModel::valuesChanged,
-        this, &Widget::refreshFromModel);
+    connect(&model_, &NumbersModel::valuesChanged,
+            this, &Widget::refreshFromModel);
+    model_.start();
 }
 
 void Widget::refreshFromModel()
